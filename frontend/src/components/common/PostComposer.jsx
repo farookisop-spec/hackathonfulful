@@ -51,8 +51,7 @@ const PostComposer = ({ onPost, isExpanded = false, onToggleExpanded }) => {
     const newPost = {
       content: content.trim(),
       tags: selectedTags,
-      media: mediaPreview,
-      timestamp: new Date().toISOString()
+      media: mediaFile
     };
 
     onPost?.(newPost);
