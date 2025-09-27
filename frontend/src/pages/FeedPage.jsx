@@ -87,20 +87,28 @@ const FeedPage = () => {
     }
   };
 
-  const trendingTags = [
-    { name: 'Gaza', posts: 156 },
-    { name: 'WestBank', posts: 134 },
-    { name: 'Jerusalem', posts: 98 },
-    { name: 'Healthcare', posts: 65 },
-    { name: 'Education', posts: 54 }
-  ];
+  const trendingTags = tags.slice(0, 5);
 
   const regions = [
-    { name: 'Gaza Strip', color: 'bg-green-500', posts: 89 },
-    { name: 'West Bank', color: 'bg-green-600', posts: 76 },
-    { name: 'Jerusalem', color: 'bg-green-700', posts: 43 },
-    { name: 'Ramallah', color: 'bg-green-400', posts: 32 }
+    { name: 'Gaza Strip', color: 'bg-green-500', posts: tags.find(t => t.name === 'Gaza')?.count || 0 },
+    { name: 'West Bank', color: 'bg-green-600', posts: tags.find(t => t.name === 'WestBank')?.count || 0 },
+    { name: 'Jerusalem', color: 'bg-green-700', posts: tags.find(t => t.name === 'Jerusalem')?.count || 0 },
+    { name: 'Ramallah', color: 'bg-green-400', posts: tags.find(t => t.name === 'Ramallah')?.count || 0 }
   ];
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+        <Navbar isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
+        <div className="max-w-6xl mx-auto px-4 py-6">
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-green-600 mx-auto"></div>
+            <p className="mt-4 text-gray-600 dark:text-gray-400">Loading feed...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
