@@ -50,32 +50,38 @@ const PostDetailPage = () => {
     document.documentElement.classList.toggle('dark');
   };
 
-  const handleLike = () => {
-    const newIsLiked = !isLiked;
-    setIsLiked(newIsLiked);
-    setLikeCount(prev => newIsLiked ? prev + 1 : prev - 1);
+  const handleLike = async () => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+
+    try {
+      const response = await postsAPI.like(postId);
+      setIsLiked(response.data.isLiked);
+      setLikeCount(response.data.likes);
+    } catch (error) {
+      console.error('Error liking post:', error);
+    }
   };
 
-  const handleAddComment = () => {
+  const handleAddComment = async () => {
     if (!newComment.trim()) return;
+    
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
 
-    const comment = {
-      id: Date.now().toString(),
-      postId,
-      author: {
-        id: 'currentUser',
-        username: 'Current_User',
-        displayName: 'Current User',
-        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&h=150&fit=crop&crop=face',
-        isAnonymous: false
-      },
-      content: newComment,
-      timestamp: new Date().toISOString(),
-      likes: 0
-    };
-
-    setComments([...comments, comment]);
-    setNewComment('');
+    try {
+      await postsAPI.addComment(postId, newComment);
+      setNewComment('');
+      // Refresh comments
+      const commentsResponse = await postsAPI.getComments(postId);
+      setComments(commentsResponse.data);
+    } catch (error) {
+      console.error('Error adding comment:', error);
+    }
   };
 
   const handleShare = () => {
