@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, Mail, Lock, Chrome } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
@@ -42,10 +42,6 @@ const LoginPage = () => {
     setIsLoading(false);
   };
 
-  const handleGoogleLogin = () => {
-    setError('Google login coming soon!');
-  };
-
   const handleAnonymousMode = async () => {
     setIsLoading(true);
     setError('');
@@ -62,15 +58,15 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-green-50 dark:bg-gray-900 flex items-center justify-center px-4">
       <div className="max-w-md w-full">
         {/* Header */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center space-x-2 group mb-6">
-            <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center transform group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center transform group-hover:scale-105 transition-transform">
               <span className="text-white font-bold">P</span>
             </div>
-            <span className="font-bold text-2xl bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">
+            <span className="font-bold text-2xl text-green-700 dark:text-green-400">
               Palestine Voice
             </span>
           </Link>
@@ -82,7 +78,7 @@ const LoginPage = () => {
           </p>
         </div>
 
-        <Card className="p-8 border border-green-100 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
+        <Card className="p-8 border border-green-200 dark:border-gray-700 bg-white dark:bg-gray-800">
           {error && (
             <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-600 dark:text-red-400 text-sm">
               {error}
@@ -100,8 +96,7 @@ const LoginPage = () => {
                   type="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  className="pl-10 border-green-200 dark:border-gray-600 focus:border-green-400 dark:focus:border-green-500"
-                  placeholder="Enter your email"
+                  className="pl-10 border-green-200 dark:border-gray-600 focus:border-green-500 dark:focus:border-green-500"
                   required
                 />
                 <Mail size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
@@ -118,8 +113,7 @@ const LoginPage = () => {
                   type={showPassword ? 'text' : 'password'}
                   value={formData.password}
                   onChange={handleInputChange}
-                  className="pl-10 pr-10 border-green-200 dark:border-gray-600 focus:border-green-400 dark:focus:border-green-500"
-                  placeholder="Enter your password"
+                  className="pl-10 pr-10 border-green-200 dark:border-gray-600 focus:border-green-500 dark:focus:border-green-500"
                   required
                 />
                 <Lock size={18} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
@@ -133,21 +127,11 @@ const LoginPage = () => {
               </div>
             </div>
 
-            {/* Forgot Password */}
-            <div className="flex justify-end">
-              <Link 
-                to="/forgot-password" 
-                className="text-sm text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300"
-              >
-                Forgot your password?
-              </Link>
-            </div>
-
             {/* Submit Button */}
             <Button 
               type="submit" 
               disabled={isLoading}
-              className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-3"
+              className="w-full bg-green-600 hover:bg-green-700 text-white py-3"
             >
               {isLoading ? 'Signing in...' : 'Sign In'}
             </Button>
@@ -161,33 +145,21 @@ const LoginPage = () => {
                 <div className="w-full border-t border-green-100 dark:border-gray-600" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">Or continue with</span>
+                <span className="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">Or</span>
               </div>
             </div>
           </div>
 
-          {/* Google Login */}
+          {/* Anonymous Mode */}
           <Button
             type="button"
             variant="outline"
-            onClick={handleGoogleLogin}
+            onClick={handleAnonymousMode}
             disabled={isLoading}
-            className="w-full border-green-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-green-50 dark:hover:bg-gray-700 py-3"
+            className="w-full border-green-200 dark:border-gray-600 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20 py-3"
           >
-            <Chrome size={18} className="mr-2" />
-            Continue with Google
+            Continue as Anonymous User
           </Button>
-
-          {/* Anonymous Mode */}
-          <div className="mt-6 text-center">
-            <button
-              type="button"
-              onClick={handleAnonymousMode}
-              className="text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 text-sm font-medium"
-            >
-              Continue as Anonymous User
-            </button>
-          </div>
 
           {/* Sign Up Link */}
           <div className="mt-6 text-center">

@@ -29,15 +29,15 @@ const LandingPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-green-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+    <div className="min-h-screen bg-green-50 dark:bg-gray-900">
       {/* Header */}
       <header className="px-6 py-4">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-sm">P</span>
             </div>
-            <span className="font-bold text-xl bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">
+            <span className="font-bold text-xl text-green-700 dark:text-green-400">
               Palestine Voice
             </span>
           </div>
@@ -49,7 +49,7 @@ const LandingPage = () => {
               </Button>
             </Link>
             <Link to="/register">
-              <Button className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white">
+              <Button className="bg-green-600 hover:bg-green-700 text-white">
                 Join Us
               </Button>
             </Link>
@@ -60,7 +60,7 @@ const LandingPage = () => {
       {/* Hero Section */}
       <section className="px-6 py-20 text-center">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-green-600 via-green-700 to-green-800 bg-clip-text text-transparent mb-6">
+          <h1 className="text-5xl md:text-7xl font-bold text-green-700 dark:text-green-400 mb-6">
             A Voice for Palestine
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
@@ -73,7 +73,7 @@ const LandingPage = () => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link to="/feed">
-              <Button size="lg" className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 text-lg font-semibold group">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold group">
                 Enter App
                 <ArrowRight size={20} className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
@@ -91,7 +91,7 @@ const LandingPage = () => {
       </section>
 
       {/* Features Section */}
-      <section className="px-6 py-20 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+      <section className="px-6 py-20 bg-white dark:bg-gray-800">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
@@ -105,8 +105,8 @@ const LandingPage = () => {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="p-6 text-center hover:shadow-lg transition-all border border-green-100 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm group">
-                <div className="w-12 h-12 mx-auto mb-4 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+              <Card key={index} className="p-6 text-center hover:shadow-lg transition-all border border-green-100 dark:border-gray-700 bg-white dark:bg-gray-800 group">
+                <div className="w-12 h-12 mx-auto mb-4 bg-green-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
                   <feature.icon size={24} className="text-white" />
                 </div>
                 <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">
@@ -145,7 +145,7 @@ const LandingPage = () => {
           
           <div className="mt-12">
             <Link to="/feed">
-              <Button size="lg" className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 text-lg font-semibold">
+              <Button size="lg" className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold">
                 Join Our Community
               </Button>
             </Link>
@@ -158,7 +158,7 @@ const LandingPage = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <div className="flex items-center space-x-2 mb-4 md:mb-0">
-              <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">P</span>
               </div>
               <span className="font-bold text-xl">Palestine Voice</span>

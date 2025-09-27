@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Image, Video, MapPin, Hash, Send } from 'lucide-react';
+import { Image, Video, Hash, Send } from 'lucide-react';
 import { Button } from '../ui/button';
 import { Textarea } from '../ui/textarea';
 import { Card } from '../ui/card';
@@ -80,7 +80,7 @@ const PostComposer = ({ onPost, isExpanded = false, onToggleExpanded }) => {
         {/* User Avatar and Input */}
         <div className="flex space-x-4">
           <div className="flex-shrink-0">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white font-semibold text-sm">
+            <div className="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-white font-semibold text-sm">
               U
             </div>
           </div>
@@ -173,7 +173,7 @@ const PostComposer = ({ onPost, isExpanded = false, onToggleExpanded }) => {
               <Button
                 onClick={handlePost}
                 disabled={!content.trim() && !mediaFile}
-                className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-green-600 hover:bg-green-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Send size={16} className="mr-2" />
                 Post
