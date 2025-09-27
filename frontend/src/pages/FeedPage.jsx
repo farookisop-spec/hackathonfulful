@@ -12,14 +12,32 @@ import { useAuth } from '../contexts/AuthContext';
 
 const FeedPage = () => {
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
   const [posts, setPosts] = useState([]);
+  const [tags, setTags] = useState([]);
   const [isComposerExpanded, setIsComposerExpanded] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   // Load posts on component mount
   useEffect(() => {
-    setPosts(mockPosts);
+    fetchData();
   }, []);
+
+  const fetchData = async () => {
+    try {
+      const [postsResponse, tagsResponse] = await Promise.all([
+        postsAPI.getAll(),
+        tagsAPI.getTrending()
+      ]);
+      setPosts(postsResponse.data);
+      setTags(tagsResponse.data);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   // Toggle dark mode
   const toggleDarkMode = () => {
