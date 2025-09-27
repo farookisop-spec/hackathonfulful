@@ -3,11 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import PostCard from '../components/common/PostCard';
 import PostComposer from '../components/common/PostComposer';
-import { mockPosts } from '../data/mockData';
 import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { TrendingUp, Users, MapPin } from 'lucide-react';
+import { postsAPI, tagsAPI } from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
 
 const FeedPage = () => {
   const navigate = useNavigate();
