@@ -186,7 +186,7 @@ const FeedPage = () => {
                       #{tag.name}
                     </Badge>
                     <span className="text-sm text-gray-500 dark:text-gray-400">
-                      {tag.posts}
+                      {tag.count}
                     </span>
                   </div>
                 ))}
