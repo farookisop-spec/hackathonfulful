@@ -34,37 +34,53 @@ const RegisterPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
     
     if (formData.password !== formData.confirmPassword) {
-      alert('Passwords do not match');
+      setError('Passwords do not match');
       return;
     }
 
     if (!formData.agreeToTerms) {
-      alert('Please agree to the terms and conditions');
+      setError('Please agree to the terms and conditions');
       return;
     }
 
     setIsLoading(true);
     
-    // Simulate registration process
-    setTimeout(() => {
-      setIsLoading(false);
+    const result = await register({
+      username: formData.username,
+      email: formData.email,
+      password: formData.password,
+      displayName: formData.username
+    });
+    
+    if (result.success) {
       navigate('/feed');
-    }, 1000);
+    } else {
+      setError(result.error);
+    }
+    
+    setIsLoading(false);
   };
 
   const handleGoogleSignUp = () => {
-    setIsLoading(true);
-    // Simulate Google sign up
-    setTimeout(() => {
-      setIsLoading(false);
-      navigate('/feed');
-    }, 1000);
+    setError('Google sign up coming soon!');
   };
 
-  const handleAnonymousMode = () => {
-    navigate('/feed');
+  const handleAnonymousMode = async () => {
+    setIsLoading(true);
+    setError('');
+    
+    const result = await loginAnonymous();
+    
+    if (result.success) {
+      navigate('/feed');
+    } else {
+      setError(result.error);
+    }
+    
+    setIsLoading(false);
   };
 
   return (
