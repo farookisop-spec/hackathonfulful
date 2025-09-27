@@ -1,1 +1,42 @@
-[{"name":"Gaza","count":0},{"name":"WestBank","count":0},{"name":"Jerusalem","count":0},{"name":"Ramallah","count":0},{"name":"Hebron","count":0},{"name":"Healthcare","count":0},{"name":"Education","count":0},{"name":"Community","count":0},{"name":"Rebuilding","count":0},{"name":"Hope","count":0}]
+[
+  {
+    "name": "Gaza",
+    "count": 1
+  },
+  {
+    "name": "WestBank",
+    "count": 0
+  },
+  {
+    "name": "Jerusalem",
+    "count": 0
+  },
+  {
+    "name": "Ramallah",
+    "count": 0
+  },
+  {
+    "name": "Hebron",
+    "count": 0
+  },
+  {
+    "name": "Healthcare",
+    "count": 0
+  },
+  {
+    "name": "Education",
+    "count": 0
+  },
+  {
+    "name": "Community",
+    "count": 0
+  },
+  {
+    "name": "Rebuilding",
+    "count": 0
+  },
+  {
+    "name": "Hope",
+    "count": 0
+  }
+]

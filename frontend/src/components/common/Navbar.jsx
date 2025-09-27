@@ -21,15 +21,15 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
   return (
     <>
       {/* Desktop Navbar */}
-      <nav className="hidden md:flex fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-green-100 dark:border-gray-800">
+      <nav className="hidden md:flex fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-green-100 dark:border-gray-800">
         <div className="max-w-6xl mx-auto w-full px-6 py-3">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-2 group">
-              <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center transform group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center transform group-hover:scale-105 transition-transform">
                 <span className="text-white font-bold text-sm">P</span>
               </div>
-              <span className="font-bold text-xl bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">
+              <span className="font-bold text-xl text-green-700 dark:text-green-400">
                 Palestine Voice
               </span>
             </Link>
@@ -42,7 +42,7 @@ const Navbar = ({ isDarkMode, toggleDarkMode }) => {
                   to={path}
                   className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-all ${
                     isActivePath(path)
-                      ? 'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400'
+                      ? 'bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400'
                       : 'text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/10'
                   }`}
                 >

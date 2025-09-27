@@ -47,7 +47,7 @@ const PostCard = ({ post, onLike, onComment, onShare, onClick }) => {
                 className="w-10 h-10 rounded-full object-cover border-2 border-green-200 dark:border-green-700"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center text-white font-semibold text-sm">
+              <div className="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-white font-semibold text-sm">
                 {getInitials(post.author.displayName)}
               </div>
             )}

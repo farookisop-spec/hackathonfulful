@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "78a54d81-bcfb-4f67-b791-db7f13e48111",
+    "username": "admin",
+    "email": "admin@example.com",
+    "displayName": "admin",
+    "password": "$2a$10$xNl5MZ4JPAi83b9XogYeeOL.AE5vGcUn19MQU541iN5ASALiDnLL6",
+    "avatar": null,
+    "isAnonymous": false,
+    "joinedDate": "2025-09-27T01:42:18.238Z",
+    "postsCount": 1,
+    "followersCount": 0,
+    "followingCount": 0
+  }
+]
