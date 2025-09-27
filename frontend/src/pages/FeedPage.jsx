@@ -45,41 +45,46 @@ const FeedPage = () => {
     document.documentElement.classList.toggle('dark');
   };
 
-  const handleNewPost = (newPost) => {
-    const post = {
-      id: Date.now().toString(),
-      author: {
-        id: 'currentUser',
-        username: 'Current_User',
-        displayName: 'Current User',
-        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&h=150&fit=crop&crop=face',
-        isAnonymous: false
-      },
-      ...newPost,
-      likes: 0,
-      comments: 0,
-      shares: 0,
-      isLiked: false
-    };
-    
-    setPosts([post, ...posts]);
-    setIsComposerExpanded(false);
+  const handleNewPost = async (newPost) => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+
+    try {
+      const response = await postsAPI.create(newPost);
+      setPosts([response.data, ...posts]);
+      setIsComposerExpanded(false);
+    } catch (error) {
+      console.error('Error creating post:', error);
+      alert('Failed to create post. Please try again.');
+    }
   };
 
   const handlePostClick = (postId) => {
     navigate(`/post/${postId}`);
   };
 
-  const handleLike = (postId, isLiked) => {
-    setPosts(posts.map(post => 
-      post.id === postId 
-        ? { 
-            ...post, 
-            isLiked,
-            likes: isLiked ? post.likes + 1 : post.likes - 1 
-          }
-        : post
-    ));
+  const handleLike = async (postId, isLiked) => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+
+    try {
+      const response = await postsAPI.like(postId);
+      setPosts(posts.map(post => 
+        post.id === postId 
+          ? { 
+              ...post, 
+              isLiked: response.data.isLiked,
+              likes: response.data.likes 
+            }
+          : post
+      ));
+    } catch (error) {
+      console.error('Error liking post:', error);
+    }
   };
 
   const trendingTags = [
