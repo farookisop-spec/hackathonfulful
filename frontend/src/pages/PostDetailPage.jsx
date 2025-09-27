@@ -13,26 +13,37 @@ import { formatDistanceToNow } from 'date-fns';
 const PostDetailPage = () => {
   const { postId } = useParams();
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
   const [post, setPost] = useState(null);
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState('');
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Find the post by ID
-    const foundPost = mockPosts.find(p => p.id === postId);
-    if (foundPost) {
-      setPost(foundPost);
-      setIsLiked(foundPost.isLiked || false);
-      setLikeCount(foundPost.likes || 0);
-    }
-
-    // Load comments for this post
-    const postComments = mockComments[postId] || [];
-    setComments(postComments);
+    fetchPostData();
   }, [postId]);
+
+  const fetchPostData = async () => {
+    try {
+      const [postResponse, commentsResponse] = await Promise.all([
+        postsAPI.getById(postId),
+        postsAPI.getComments(postId)
+      ]);
+      
+      const postData = postResponse.data;
+      setPost(postData);
+      setIsLiked(postData.likedBy?.includes(user?.id) || false);
+      setLikeCount(postData.likes || 0);
+      setComments(commentsResponse.data);
+    } catch (error) {
+      console.error('Error fetching post:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const toggleDarkMode = () => {
     setIsDarkMode(!isDarkMode);
