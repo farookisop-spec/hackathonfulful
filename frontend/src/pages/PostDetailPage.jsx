@@ -6,7 +6,8 @@ import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Textarea } from '../components/ui/textarea';
-import { mockPosts, mockComments } from '../data/mockData';
+import { postsAPI } from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
 import { formatDistanceToNow } from 'date-fns';
 
 const PostDetailPage = () => {
