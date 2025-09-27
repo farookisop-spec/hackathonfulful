@@ -29,25 +29,36 @@ const LoginPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
+    setError('');
     
-    // Simulate login process
-    setTimeout(() => {
-      setIsLoading(false);
+    const result = await login(formData.email, formData.password);
+    
+    if (result.success) {
       navigate('/feed');
-    }, 1000);
+    } else {
+      setError(result.error);
+    }
+    
+    setIsLoading(false);
   };
 
   const handleGoogleLogin = () => {
-    setIsLoading(true);
-    // Simulate Google login
-    setTimeout(() => {
-      setIsLoading(false);
-      navigate('/feed');
-    }, 1000);
+    setError('Google login coming soon!');
   };
 
-  const handleAnonymousMode = () => {
-    navigate('/feed');
+  const handleAnonymousMode = async () => {
+    setIsLoading(true);
+    setError('');
+    
+    const result = await loginAnonymous();
+    
+    if (result.success) {
+      navigate('/feed');
+    } else {
+      setError(result.error);
+    }
+    
+    setIsLoading(false);
   };
 
   return (
